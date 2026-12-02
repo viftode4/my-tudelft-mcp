@@ -17,11 +17,16 @@ git clone https://github.com/viftode4/my-tudelft-mcp.git
 cd my-tudelft-mcp
 npm ci
 npm run build
+```
+
+Signing in uses an installed Google Chrome or Microsoft Edge. If you have neither, run `npx playwright install chromium` from the checkout (about 300 MB). See the [installation runbook](docs/agent-install.md#install) if Linux reports missing browser libraries. You can also select a different installed Playwright browser channel with `BRIGHTSPACE_BROWSER_CHANNEL`.
+
+Then sign in and check the connections:
+
+```sh
 npm run login
 npm run doctor
 ```
-
-If Google Chrome or Microsoft Edge is installed, the connector uses it and nothing is downloaded. Without either, run `npx playwright install chromium` once (about 300 MB), or set `BRIGHTSPACE_BROWSER_CHANNEL` to any Playwright channel name.
 
 `npm run login` is the one sign-in. It opens Brightspace in a window; complete TU Delft sign-in and MFA there. Passwords and MFA codes belong there, never in agent messages or tool arguments. In the same run it then connects My TU Delft (OSIRIS) through the shared university SSO and reads your personal MyTimetable calendar link from the MyTimetable site, both silently unless the university asks for sign-in again. A calendar subscription that is already saved is kept as it is.
 
