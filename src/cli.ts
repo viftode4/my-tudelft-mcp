@@ -10,7 +10,7 @@ import { connectionOverview } from './connections.js';
 import { parseLoginArgs } from './login-plan.js';
 import { record } from './util.js';
 
-const USAGE = 'Usage: node dist/cli.js [serve|login [--fresh] [--catalog] [--only brightspace,mytu,timetable]|logout|doctor]\n';
+const USAGE = 'Usage: node dist/cli.js [serve [--planning]|login [--fresh] [--catalog] [--only brightspace,mytu,timetable]|logout|doctor]\n';
 
 async function login(config: ReturnType<typeof loadConfig>, auth: Auth, argv: readonly string[]): Promise<void> {
   const plan = parseLoginArgs(argv);
@@ -124,8 +124,15 @@ async function main(): Promise<void> {
   } else if (command === 'doctor') {
     await doctor(config, auth);
   } else if (command === 'serve') {
+    const args = process.argv.slice(3);
+    const planning = args.length === 1 && args[0] === '--planning';
+    if (args.length && !planning) {
+      process.stderr.write(USAGE);
+      process.exitCode = 1;
+      return;
+    }
     const { serve } = await import('./server.js');
-    await serve(config, auth);
+    await serve(config, auth, planning ? 'planning' : 'full');
   } else {
     process.stderr.write(USAGE);
     process.exitCode = 1;

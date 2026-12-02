@@ -25,9 +25,9 @@ import { UniversityMail } from '../src/university-mail.js';
 
 const configFor = (dataDir: string): Config => ({ baseUrl: 'https://school.example', catalogUrl: 'https://catalog.example', dataDir, timeoutMs: 1000, maxFileBytes: 100 });
 const decode = (result: any): any => result.structuredContent ?? JSON.parse(result.content[0].text);
-async function fixture() {
+async function fixture(profile: Parameters<typeof createServer>[2] = 'full') {
   const directory = await mkdtemp(join(tmpdir(), 'brightspace-mcp-test-'));
-  const config = configFor(directory), auth = new Auth(config), app = createServer(config, auth);
+  const config = configFor(directory), auth = new Auth(config), app = createServer(config, auth, profile);
   const client = new Client({ name: 'brightspace-test', version: '1.0.0' });
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
   await app.server.connect(serverTransport);
@@ -47,6 +47,32 @@ async function fixture() {
   };
 }
 afterEach(() => mock.restoreAll());
+
+test('planning serves only timetable and deadline reads over MCP', async () => {
+  const f = await fixture('planning');
+  const item = { id: '2', courseId: '1', title: 'Exercise', dueDate: '2026-12-09T12:00:00Z',
+    url: 'https://school.example/assignment/2' };
+  const deadlines = mock.method(f.app.service, 'deadlines', async () => ({
+    items: [{ ...item, instructions: 'Full assignment instructions', attachments: ['course-material.pdf'] }],
+    complete: false, checkedCourses: ['1'],
+  }));
+  try {
+    const { tools } = await f.client.listTools();
+    assert.deepEqual(tools.map((tool) => tool.name).sort(),
+      ['get_timetable', 'get_timetable_status', 'get_upcoming_deadlines', 'list_courses']);
+    assert.ok(tools.every((tool) => tool.annotations?.readOnlyHint === true));
+    assert.equal(f.client.getServerCapabilities()?.prompts, undefined);
+    const usage = await f.client.readResource({ uri: 'brightspace://usage' });
+    assert.match(JSON.stringify(usage), /get_upcoming_deadlines/);
+    const write = await f.client.callTool({ name: 'confirm_assignment_submission',
+      arguments: { confirmationToken: 'not-a-token', confirmed: true } });
+    assert.equal(write.isError, true);
+    assert.match(JSON.stringify(write.content), /Tool confirm_assignment_submission not found/);
+    assert.deepEqual(decode(await f.client.callTool({ name: 'get_upcoming_deadlines', arguments: { courseIds: ['1'], days: 7 } })),
+      { items: [item], complete: false, checkedCourses: ['1'] });
+    assert.deepEqual(deadlines.mock.calls[0]?.arguments, [['1'], 7]);
+  } finally { await f.close(); }
+});
 
 test('MCP timetable tools validate timestamp schemas and forward only the supplied connection and range', async () => {
   const f = await fixture(), calls: unknown[][] = [];

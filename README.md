@@ -66,6 +66,12 @@ tool_timeout_sec = 180
 
 See the [official Codex MCP documentation](https://developers.openai.com/codex/mcp) and [generic client example](mcp.example.json). Run the Node entrypoint directly in MCP clients: stdout carries MCP, while diagnostics go to stderr. An `npm start` wrapper adds output that can disrupt the protocol.
 
+### Timetable and assignment planning
+
+For the [student trial](https://github.com/viftode4/my-tudelft-mcp/issues/3), use `npm run login -- --only brightspace,timetable` and add `--planning` after `serve` in your MCP configuration. If you already connected the full server, update or disable that entry for the trial. Restart the client connection after changing the command.
+
+Planning mode exposes four read tools for MyTimetable status and events, Brightspace course IDs, and published assignment due dates. It returns assignment titles, dates and original links without their instructions or attachments. Coverage is limited to the selected timetable and courses. The model still receives the course, timetable and deadline information returned by the tools.
+
 ## Example requests
 
 - "Show my courses and their latest announcements."
