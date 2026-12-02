@@ -70,7 +70,7 @@ See the [official Codex MCP documentation](https://developers.openai.com/codex/m
 - "Read these lecture slides with page references."
 - "Index this course, then find material about the topic I'm revising."
 - "Show upcoming assignments, quiz dates and calendar events."
-- "Show next week's MyTimetable classes, rooms and exams alongside my Brightspace deadlines."
+- "Show next week's MyTimetable classes, rooms and exams alongside my Brightspace deadlines." [Try it and report what matched.](https://github.com/viftode4/my-tudelft-mcp/issues/3)
 - "Read my assignment feedback and reopen the matching submitted file."
 - "Show my project group, locker files and content progress."
 - "Read the public Study Guide for this exact course code and academic year."
