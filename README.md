@@ -46,6 +46,12 @@ After updating and building the connector, restart its MCP connection (or the ho
 
 For a clean attempt, use `begin_login` with `fresh: true`, or `npm run login -- --fresh`. This starts from Brightspace without saved sign-in cookies. Failure preserves the previous session; replacing it requires verified identity. Begin from the service itself rather than a copied SSO callback URL. Global local logout removes the shared sign-in; provider logout removes that provider's access, and automatic reads do not recreate an explicitly removed connection.
 
+## Try it on Glama
+
+[![viftode4/my-tudelft-mcp MCP server](https://glama.ai/mcp/servers/viftode4/my-tudelft-mcp/badges/score.svg)](https://glama.ai/mcp/servers/viftode4/my-tudelft-mcp)
+
+The [Glama listing](https://glama.ai/mcp/servers/viftode4/my-tudelft-mcp) shows the tools and the quality score, and you can test the server there with [MCP Inspector](https://glama.ai/mcp/inspector).
+
 ## Connect an MCP client
 
 Replace the placeholder with your checkout's absolute path:
