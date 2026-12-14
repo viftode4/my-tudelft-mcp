@@ -1,7 +1,6 @@
 {
   "name": "tudelft-brightspace-mcp",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "A local Brightspace MCP for everyday TU Delft course work.",
   "engines": {
@@ -14,7 +13,8 @@
     "login": "tsx src/cli.ts login",
     "doctor": "tsx src/cli.ts doctor",
     "start": "node dist/cli.js serve",
-    "dev": "tsx src/cli.ts serve"
+    "dev": "tsx src/cli.ts serve",
+    "prepare": "tsc -p tsconfig.json"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.30.0",
@@ -39,5 +39,13 @@
   "homepage": "https://github.com/viftode4/my-tudelft-mcp#readme",
   "bugs": {
     "url": "https://github.com/viftode4/my-tudelft-mcp/issues"
-  }
+  },
+  "bin": {
+    "my-tudelft-mcp": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ]
 }
