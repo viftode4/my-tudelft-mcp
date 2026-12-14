@@ -10,7 +10,9 @@ This repository publishes the source for a personal connector. The core runs on 
 
 Requires Node.js 22.16 or later, npm, and a graphical session for login. Local course search uses Node's bundled SQLite with its FTS5 extension, which Node 22.16 is the first 22.x release to include; on 22.13 to 22.15 the connector reports that FTS5 is missing and everything except local search still works. Automated CI for the published core passed on Ubuntu, Windows and macOS. This does not establish live sign-in compatibility or optional email dependency support on every platform.
 
-Clone this repository, then install from the checkout:
+Quickest start, no clone: `npx -y github:viftode4/my-tudelft-mcp login`, then `npx -y github:viftode4/my-tudelft-mcp doctor`. In an MCP client use command `npx` with args `["-y", "github:viftode4/my-tudelft-mcp", "serve"]`. The first run builds the package (about a minute).
+
+Or clone this repository and install from the checkout:
 
 ```sh
 git clone https://github.com/viftode4/my-tudelft-mcp.git
