@@ -1,0 +1,28 @@
+name: I used it this week
+description: Optional. Tell us the date you used the MCP for a real course task. No account data.
+title: "Used on YYYY-MM-DD: "
+labels: ["usage-report"]
+body:
+  - type: input
+    id: dates
+    attributes:
+      label: Dates you used it (YYYY-MM-DD, one per separate day)
+      placeholder: "2026-12-16, 2026-12-18"
+    validations:
+      required: true
+  - type: dropdown
+    id: task
+    attributes:
+      label: What did it help with?
+      options:
+        - Timetable or room for a class
+        - Deadlines or course announcements
+        - Week planning
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything that worked or did not (optional)
+      description: Do not paste course content, grades, names, or login details.
