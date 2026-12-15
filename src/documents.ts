@@ -146,6 +146,10 @@ export async function extractDocument(bytes: Buffer, filename: string, contentTy
 async function extract(bytes: Buffer, filename: string, contentType: string): Promise<DocumentText> {
   const extension = extname(filename).toLowerCase();
   if (bytes.subarray(0, 5).toString() === '%PDF-' || extension === '.pdf' || contentType.includes('application/pdf')) {
+    // Input without a PDF header is rejected before a parser worker starts: pdf.js can take a minute to fail on such bytes.
+    if (bytes.subarray(0, 1024).indexOf('%PDF-') === -1) {
+      throw new BrightspaceError('DOCUMENT_PARSE_FAILED', 'This PDF could not be parsed. It may be damaged or encrypted.');
+    }
     return extractPdfInWorker(bytes);
   }
   if (extension === '.docx' || contentType.includes('wordprocessingml')) {
