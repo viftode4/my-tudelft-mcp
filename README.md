@@ -1,4 +1,6 @@
 # My TU Delft MCP
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-viftode4-my-tudelft-mcp-0ba063e6/badge.svg)](https://www.tensorblock.co/mcp/servers/github-viftode4-my-tudelft-mcp-0ba063e6)
+
 
 A local MCP server for everyday TU Delft coursework. Connect it to Codex or another MCP client, sign in through the normal university browser, then use course tools through your agent.
 
