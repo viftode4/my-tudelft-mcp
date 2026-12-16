@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "type": "module",
   "description": "A local Brightspace MCP for everyday TU Delft course work.",
+  "mcpName": "io.github.viftode4/tudelft-brightspace-mcp",
   "engines": {
     "node": ">=22.16"
   },
