@@ -52,11 +52,11 @@ const SIGN_IN_CODES = new Set(['AUTH_REQUIRED', 'MYTU_AUTH_REQUIRED', 'TIMETABLE
 function nextStepFor(service: string, code: string): string {
   if (code === 'MYTU_ACCOUNT_MISMATCH') return 'The saved My TU Delft account no longer matches this Brightspace account. Run logout_mytu, then begin_mytu_login when the student asks.';
   if (code === 'ACCOUNT_CHANGED') return 'The Brightspace account changed. Run check_auth, then reconnect this service.';
-  if (code === 'TIMETABLE_NOT_CONNECTED') return 'Run `npm run login -- --only timetable`, or connect_timetable_from_browser when the student asks.';
+  if (code === 'TIMETABLE_NOT_CONNECTED') return 'Run the login with --only timetable (`npx -y github:viftode4/my-tudelft-mcp login --only timetable`, or `npm run login -- --only timetable` in a clone), or connect_timetable_from_browser when the student asks.';
   if (!SIGN_IN_CODES.has(code)) return 'Read the error code and message; this is not an authentication problem.';
-  if (service === 'brightspace') return 'Run `npm run login`. In an MCP client, begin_login needs interactive:true and the student’s explicit request.';
-  if (service === 'mytu') return 'Run `npm run login -- --only mytu`, or begin_mytu_login when the student asks.';
-  if (service === 'timetable') return 'Run `npm run login -- --only timetable`, or connect_timetable_from_browser when the student asks.';
+  if (service === 'brightspace') return 'Run the login (`npx -y github:viftode4/my-tudelft-mcp login`, or `npm run login` in a clone). In an MCP client, begin_login needs interactive:true and the student’s explicit request.';
+  if (service === 'mytu') return 'Run the login with --only mytu (`npx -y github:viftode4/my-tudelft-mcp login --only mytu`, or `npm run login -- --only mytu` in a clone), or begin_mytu_login when the student asks.';
+  if (service === 'timetable') return 'Run the login with --only timetable (`npx -y github:viftode4/my-tudelft-mcp login --only timetable`, or `npm run login -- --only timetable` in a clone), or connect_timetable_from_browser when the student asks.';
   if (service === 'recordings') return 'Recordings sign in per course topic: begin_recording_login when the student asks.';
   return 'Sign in to this service when the student asks.';
 }
