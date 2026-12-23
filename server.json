@@ -9,9 +9,10 @@
   "version": "0.1.0",
   "packages": [
     {
-      "registryType": "npm",
-      "identifier": "tudelft-brightspace-mcp",
+      "registryType": "mcpb",
+      "identifier": "https://github.com/viftode4/my-tudelft-mcp/releases/download/v0.1.0/my-tudelft-mcp-0.1.0.mcpb",
       "version": "0.1.0",
+      "fileSha256": "637b0e27f345c91b4cad86d3099fce2509993d461bdf97ecb34c2f5f58718acb",
       "transport": {
         "type": "stdio"
       }
