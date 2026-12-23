@@ -47,5 +47,6 @@
     "dist",
     "README.md",
     "LICENSE"
-  ]
+  ],
+  "mcpName": "io.github.viftode4/my-tudelft-mcp"
 }
